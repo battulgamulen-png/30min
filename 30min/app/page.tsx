@@ -23,7 +23,12 @@ export default function Home() {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const timer = setTimeout(() => heroRef.current?.querySelectorAll("[data-count]").forEach((el) => countUp(el)), reduced ? 0 : 1300);
     const hero = heroRef.current, visual = visualRef.current;
-    if (!hero || !visual || reduced || !matchMedia("(pointer: fine)").matches) return () => clearTimeout(timer);
+    if (!hero || !visual || reduced) return () => clearTimeout(timer);
+    // Photo drifts up slower than the page and the copy fades as the hero scrolls away.
+    const onScroll = () => { const y = Math.min(window.scrollY, hero.offsetHeight); hero.style.setProperty("--py", (y * 0.25).toFixed(1) + "px"); hero.style.setProperty("--pf", (1 - y / hero.offsetHeight * 1.4).toFixed(3)); };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    if (!matchMedia("(pointer: fine)").matches) return () => { clearTimeout(timer); window.removeEventListener("scroll", onScroll); };
     const onMove = (e: MouseEvent) => {
       const r = hero.getBoundingClientRect();
       visual.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
@@ -32,7 +37,7 @@ export default function Home() {
     const onLeave = () => { visual.style.setProperty("--mx", "0"); visual.style.setProperty("--my", "0"); };
     hero.addEventListener("mousemove", onMove);
     hero.addEventListener("mouseleave", onLeave);
-    return () => { clearTimeout(timer); hero.removeEventListener("mousemove", onMove); hero.removeEventListener("mouseleave", onLeave); };
+    return () => { clearTimeout(timer); window.removeEventListener("scroll", onScroll); hero.removeEventListener("mousemove", onMove); hero.removeEventListener("mouseleave", onLeave); };
   }, []);
 
   return <main>
