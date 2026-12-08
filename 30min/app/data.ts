@@ -25,8 +25,8 @@ export const locations = [
 ];
 
 export const contact = {
-  email: "hello@30min.mn", // TODO: жинхэнэ и-мэйл
-  phone: "+976 0000 0000", // TODO: жинхэнэ утас
+  email: "info@30minglobal.com",
+  phone: "+976 7771 3888",
   company: "30 MIN Global Wellness", // TODO: хуулийн этгээдийн нэр (ХХК г.м.)
   instagram: "https://instagram.com/", // TODO
   linkedin: "https://linkedin.com/", // TODO
