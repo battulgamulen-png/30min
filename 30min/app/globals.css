@@ -640,7 +640,7 @@ h1 em, h2 em { font-style: italic; color: var(--bronze); }
 }
 /* Desktop: show the hero photo whole, as supplied — same proportions, blossom branch included, only a light veil behind the copy. */
 @media (min-width: 1001px) {
-  .hero { aspect-ratio: 1493 / 640; min-height: 640px; }
+  .hero { aspect-ratio: auto; height: 100svh; min-height: 640px; }
   .hero-inner { padding: 100px 0 24px; }
   .hero h1 { font-size: clamp(44px, 5vw, 80px); }
   .hero-frame img { object-position: center; transform: translateY(var(--py, 0)) scale(1.02); }
