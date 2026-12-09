@@ -634,7 +634,7 @@ h1 em, h2 em { font-style: italic; color: var(--bronze); }
 @media (max-width: 620px) {
   /* Phone: the wide photo sits in the lower half so the whole chair shows, the copy stays on plain cream above. */
   .hero-frame { top: auto; height: 56%; }
-  .hero-frame img { object-position: 71% center; transform: none; }
+  .hero-frame img { object-position: 66% center; transform: none; }
   .hero-frame::after { background: linear-gradient(180deg, var(--paper) 0%, rgba(245, 238, 228, 0) 22%, rgba(245, 238, 228, 0) 85%, var(--paper) 100%); }
   .hero-note, .hero-badge { display: none; }
 }

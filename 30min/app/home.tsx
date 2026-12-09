@@ -46,7 +46,7 @@ export default function Home({ lang, t, brand, find, marker }: { lang: Lang; t: 
           <div className="hero-buttons"><Cta label={find} href={locations} /></div>
         </div>
         <div className="hero-visual" aria-hidden="true" ref={visualRef}>
-          <div className="hero-frame"><Image src="/images/hero-chair.jpg" alt="" fill sizes="100vw" loading="eager" fetchPriority="high" /></div>
+          <div className="hero-frame"><Image src="/images/hero-chair-v2.jpg" alt="" fill sizes="100vw" loading="eager" fetchPriority="high" /></div>
           <p className="hero-caption">{t.hero.caption}</p>
           <div className="hero-badge">
             <svg viewBox="0 0 120 120"><defs><path id="badge-circle" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" /></defs><text><textPath href="#badge-circle" textLength="282">{t.hero.badge}</textPath></text></svg>
