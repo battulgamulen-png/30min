@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     title: { default: t.title, template: "%s — 30 MIN Global Wellness" },
     description: t.description,
     alternates: { canonical: href(lang, "/"), languages: { mn: "/mn", en: "/en", "x-default": "/mn" } },
-    openGraph: { title: "30 MIN Global Wellness", description: t.description, locale: lang === "mn" ? "mn_MN" : "en_US", images: [{ url: "/images/massage-chair-hero.jpg", width: 2400, height: 1350 }] },
+    openGraph: { title: "30 MIN Global Wellness", description: t.description, locale: lang === "mn" ? "mn_MN" : "en_US", images: [{ url: "/images/hero-chair.jpg", width: 1493, height: 640 }] },
   };
 }
 
