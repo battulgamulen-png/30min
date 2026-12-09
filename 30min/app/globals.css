@@ -638,3 +638,12 @@ h1 em, h2 em { font-style: italic; color: var(--bronze); }
   .hero-frame::after { background: linear-gradient(180deg, var(--paper) 0%, rgba(245, 238, 228, 0) 22%, rgba(245, 238, 228, 0) 85%, var(--paper) 100%); }
   .hero-note, .hero-badge { display: none; }
 }
+/* Desktop: show the hero photo whole, as supplied — same proportions, blossom branch included, only a light veil behind the copy. */
+@media (min-width: 1001px) {
+  .hero { aspect-ratio: 1493 / 640; min-height: 640px; }
+  .hero-inner { padding: 100px 0 24px; }
+  .hero h1 { font-size: clamp(44px, 5vw, 80px); }
+  .hero-frame img { object-position: center; transform: translateY(var(--py, 0)) scale(1.02); }
+  .hero-frame::after { background: linear-gradient(90deg, rgba(245, 238, 228, .45) 0%, rgba(245, 238, 228, .2) 30%, transparent 48%), linear-gradient(180deg, transparent 90%, var(--paper) 100%); }
+  .hero::before { display: none; }
+}
